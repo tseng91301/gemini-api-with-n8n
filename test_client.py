@@ -3,10 +3,12 @@ import base64
 from openai import AsyncOpenAI
 import asyncio
 
+API_BASE_URL = "http://localhost:8000/v1"
+
 async def test_chat():
     client = AsyncOpenAI(
         api_key="anything",
-        base_url="http://localhost:8000/v1"
+        base_url=API_BASE_URL
     )
 
     print("--- Testing Text Completion ---")
@@ -31,7 +33,7 @@ async def test_chat():
 async def test_image(image_path):
     client = AsyncOpenAI(
         api_key="anything",
-        base_url="http://localhost:8000/v1"
+        base_url=API_BASE_URL
     )
 
     with open(image_path, "rb") as f:
