@@ -1,6 +1,6 @@
 import time
 from typing import List, Optional, Union, Dict, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, AliasChoices
 
 class Message(BaseModel):
     role: str
@@ -8,7 +8,7 @@ class Message(BaseModel):
 
 class ChatCompletionRequest(BaseModel):
     model: str
-    messages: List[Message]
+    messages: List[Message] = Field(..., validation_alias=AliasChoices('messages', 'input'))
     stream: Optional[bool] = False
     temperature: Optional[float] = 1.0
     top_p: Optional[float] = 1.0

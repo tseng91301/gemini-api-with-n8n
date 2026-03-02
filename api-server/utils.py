@@ -9,8 +9,15 @@ def process_image_urls(content: List[dict]) -> List[str]:
     """
     images = []
     for part in content:
-        if part.get("type") == "image_url":
-            url = part.get("image_url", {}).get("url", "")
+        if part.get("type") in ["image_url", "input_image"]:
+            # Check standard OpenAI field 'image_url' OR n8n field 'image_url' (which might be directly in the part)
+            url_obj = part.get("image_url")
+            if isinstance(url_obj, dict):
+                url = url_obj.get("url", "")
+            else:
+                # n8n might send the data URI directly as the 'image_url' string
+                url = url_obj if isinstance(url_obj, str) else ""
+            
             if url.startswith("data:image"):
                 try:
                     # Extract mime type and extension

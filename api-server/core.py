@@ -24,6 +24,7 @@ async def generate_openai_stream(chat_session, prompt: str, model_id: str, image
     chunk_id = f"chatcmpl-{uuid.uuid4()}"
     created = int(time.time())
     
+    system_fingerprint = "fp_gemini"
     try:
         async for chunk in chat_session.send_message_stream(prompt, files=images):
             resp = {
@@ -31,10 +32,17 @@ async def generate_openai_stream(chat_session, prompt: str, model_id: str, image
                 "object": "chat.completion.chunk",
                 "created": created,
                 "model": model_id,
+                "system_fingerprint": system_fingerprint,
                 "choices": [
                     {
                         "index": 0,
-                        "delta": {"content": chunk.text_delta},
+                        "delta": {
+                            "role": "assistant",
+                            "content": chunk.text_delta,
+                            "tool_calls": None,
+                            "refusal": None
+                        },
+                        "logprobs": None,
                         "finish_reason": None
                     }
                 ]
@@ -47,10 +55,12 @@ async def generate_openai_stream(chat_session, prompt: str, model_id: str, image
             "object": "chat.completion.chunk",
             "created": created,
             "model": model_id,
+            "system_fingerprint": system_fingerprint,
             "choices": [
                 {
                     "index": 0,
                     "delta": {},
+                    "logprobs": None,
                     "finish_reason": "stop"
                 }
             ]
