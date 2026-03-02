@@ -1,0 +1,7 @@
+gemini_webapi
+browser-cookie3
+fastapi
+uvicorn
+python-multipart
+pydantic
+openai
